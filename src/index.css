@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Colors and fonts of the site (taken from the LinkedIn avatar: dark space + mint-green nebula).
+   Tailwind turns every --color-* into classes: bg-space, text-mint, border-line, ... */
+@theme {
+  --color-space: #05090c;
+  --color-line: #1d3232;
+  --color-ink: #e8f3ee;
+  --color-body: #c9dbd5;
+  --color-mute: #9db3ad;
+  --color-mint: #5ef08c;
+  --color-steel: #7fb6c8;
+  --color-lime: #c6ff8f;
+
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora", "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-space text-ink font-sans leading-relaxed;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+    line-height: 1.08;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    @apply outline-2 outline-offset-3 outline-lime rounded-md;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
